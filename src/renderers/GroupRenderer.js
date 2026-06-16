@@ -2,7 +2,7 @@ export class GroupRenderer {
 
     draw(ctx, camera, groups, showGroups, showLabels) {
 
-        if (!engine.showGroups) return;
+        if (!showGroups) return;
 
         ctx.save();
 
