@@ -42,6 +42,9 @@ export class CanvasEngine {
 
         this.groupRenderer = new GroupRenderer();
 
+        this.showGroups = true;
+        this.showGroupLabels = true;
+
         this.load();
     }
 
@@ -279,7 +282,7 @@ export class CanvasEngine {
             );
         }
 
-        this.groupRenderer.draw(ctx, this.camera, this.getGroups());
+        this.groupRenderer.draw(ctx, this.camera, this.getGroups(), this.showGroups, this.showGroupLabels);
 
         if (this.connectionPreview) {
 

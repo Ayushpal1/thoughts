@@ -1,6 +1,8 @@
 export class GroupRenderer {
 
-    draw(ctx, camera, groups) {
+    draw(ctx, camera, groups, showGroups, showLabels) {
+
+        if (!engine.showGroups) return;
 
         ctx.save();
 
@@ -40,24 +42,30 @@ export class GroupRenderer {
 
             const height = bottomRight.y - topLeft.y;
 
-            ctx.beginPath();
+            if (showGroups) {
 
-            ctx.roundRect(topLeft.x, topLeft.y, width, height, 25);
+                ctx.beginPath();
 
-            ctx.fillStyle = "rgba(33,150,243,0.05)";
+                ctx.roundRect(topLeft.x, topLeft.y, width, height, 25);
 
-            ctx.strokeStyle = "rgba(33,150,243,0.5)";
+                ctx.fillStyle = "rgba(33,150,243,0.05)";
 
-            ctx.lineWidth = 2;
+                ctx.strokeStyle = "rgba(33,150,243,0.5)";
 
-            ctx.fill();
-            ctx.stroke();
+                ctx.lineWidth = 2;
 
-            ctx.fillStyle = "#1565c0";
+                ctx.fill();
+                ctx.stroke();
+            }
 
-            ctx.font = "bold 18px sans-serif";
+            if (showLabels) {
 
-            ctx.fillText(tag, topLeft.x + 15, topLeft.y - 10);
+                ctx.fillStyle = "#1565c0";
+
+                ctx.font = "bold 18px sans-serif";
+
+                ctx.fillText(tag, topLeft.x + 15, topLeft.y - 10);
+            }
         }
 
         ctx.restore();

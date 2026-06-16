@@ -23,6 +23,8 @@ const todoPanel = new TodoPanel();
 
 // this will get the currently selected color from the component.
 const colorPicker = document.getElementById("colorPicker");
+const showGroupsCheckbox = document.getElementById("showGroupsCheckbox");
+const showLabelsCheckbox = document.getElementById("showLabelsCheckbox");
 
 // we can either use this to abstract the functionality or directly pass the color.
 const getColor = () => colorPicker.value;
@@ -90,6 +92,22 @@ deleteBtn.addEventListener(
     }
 );
 
+showGroupsCheckbox.addEventListener("change",
+    e => {
+
+        engine.showGroups =
+            e.target.checked;
+    }
+);
+
+showLabelsCheckbox.addEventListener("change",
+    e => {
+
+        engine.showGroupLabels =
+            e.target.checked;
+    }
+);
+
 function resizeCanvas() {
 
     canvas.width =
@@ -105,12 +123,12 @@ window.addEventListener(
 );
 
 function loop() {
-  nodeActions.style.display =
-    engine.selectedNode
-        ? "flex"
-        : "none";
-  engine.render()
-  requestAnimationFrame(loop)
+    nodeActions.style.display =
+        engine.selectedNode
+            ? "flex"
+            : "none";
+    engine.render()
+    requestAnimationFrame(loop)
 }
 
 loop()
