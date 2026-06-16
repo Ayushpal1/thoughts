@@ -179,7 +179,7 @@ export class CanvasEngine {
 
             for (const tag of tags) {
                 if (!groups.has(tag)) {
-                    groups.set(tag,[]);
+                    groups.set(tag, []);
                 }
 
                 groups.get(tag).push(node);
@@ -187,6 +187,18 @@ export class CanvasEngine {
         }
 
         return groups;
+    }
+
+    getAllTags() {
+        const tags = new Set();
+
+        for (const node of this.nodes) {
+            for (const tag of (node.tags || [])) {
+                tags.add(tag);
+            }
+        }
+
+        return [...tags].sort();
     }
 
     save() {

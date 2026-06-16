@@ -30,10 +30,7 @@ const showLabelsCheckbox = document.getElementById("showLabelsCheckbox");
 const getColor = () => colorPicker.value;
 
 // for now we are passing color directly else we should have passed getColor without ()
-const pen = new PenTool(
-    engine,
-    getColor
-);
+const pen = new PenTool(engine, getColor);
 const pan = new PanTool(engine.camera)
 
 engine.setTool(pen) // switch tools anytime

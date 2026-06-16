@@ -38,6 +38,8 @@ export class NodeModal {
                 "click",
                 () => this.save()
             );
+
+        this.availableTags = document.getElementById("availableTags");
     }
 
     open(node = null) {
@@ -53,9 +55,8 @@ export class NodeModal {
             node?.tags?.join(", ")
             || "";
 
-        this.modal.classList.remove(
-            "hidden"
-        );
+        this.modal.classList.remove("hidden");
+        this.renderTagChips();
     }
 
     close() {
@@ -118,5 +119,72 @@ export class NodeModal {
         }
 
         this.close();
+    }
+
+    renderTagChips() {
+
+        this.availableTags.innerHTML = "";
+
+        const tags = this.engine.getAllTags();
+
+        for (
+            const tag
+            of tags
+        ) {
+
+            const chip =
+                document.createElement(
+                    "div"
+                );
+
+            chip.className =
+                "tag-chip";
+
+            chip.textContent =
+                tag;
+
+            chip.addEventListener(
+                "click",
+                () => {
+
+                    const current =
+                        this.tagInput.value
+                            .trim();
+
+                    const existing =
+                        current
+                            ? current
+                                .split(",")
+                                .map(
+                                    t =>
+                                        t.trim()
+                                            .toLowerCase()
+                                )
+                            : [];
+
+                    if (
+                        existing.includes(
+                            tag
+                        )
+                    ) {
+                        return;
+                    }
+
+                    existing.push(
+                        tag
+                    );
+
+                    this.tagInput.value =
+                        existing.join(
+                            ", "
+                        );
+                }
+            );
+
+            this.availableTags
+                .appendChild(
+                    chip
+                );
+        }
     }
 }
