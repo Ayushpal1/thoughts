@@ -21,7 +21,9 @@ canvas {
   z-index: 1000;
 
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 
   background: white;
 
@@ -33,16 +35,52 @@ canvas {
     0 2px 8px rgba(0, 0, 0, .2);
 }
 
+#toolbar button,
 #addWordBtn {
 
   width: 40px;
   height: 40px;
 
-  font-size: 22px;
+  border: 1px solid #d0d0d0;
+
+  background: #f7f7f7;
+
+  cursor: pointer;
+
+  font-size: 20px;
+}
+
+#toolbar label {
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  border: 1px solid #d0d0d0;
+
+  background: #f7f7f7;
+
+  font-size: 12px;
+}
+
+#colorPicker {
+
+  width: 40px;
+  height: 40px;
+
+  padding: 4px;
+
+  border: 1px solid #d0d0d0;
+
+  background: #f7f7f7;
 }
 
 .tool-button {
-  min-width: 48px;
+  min-width: 40px;
   height: 40px;
 
   border: 1px solid #d0d0d0;
@@ -56,6 +94,120 @@ canvas {
   border-color: #2196f3;
 
   background: #e3f2fd;
+}
+
+#searchPanel {
+
+  position: fixed;
+
+  top: 12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(420px, calc(100vw - 160px));
+
+  z-index: 1100;
+}
+
+#nodeSearchInput {
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+
+  border: 1px solid #d0d0d0;
+
+  border-radius: 8px;
+
+  background: white;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, .16);
+
+  font-size: 14px;
+}
+
+#nodeSearchResults {
+
+  position: absolute;
+
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  max-height: 240px;
+
+  overflow-y: auto;
+
+  background: white;
+
+  border: 1px solid #d0d0d0;
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 2px 10px rgba(0,
+      0,
+      0,
+      0.2);
+}
+
+.search-result {
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  border: none;
+
+  background: white;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  font-size: 14px;
+}
+
+.search-result:hover {
+
+  background: #e3f2fd;
+}
+
+#descriptionPanel {
+
+  position: fixed;
+
+  left: 20px;
+  bottom: 20px;
+
+  max-width: calc(100vw - 360px);
+  min-width: 260px;
+  max-height: 180px;
+
+  padding: 12px 14px;
+
+  overflow-y: auto;
+
+  background: white;
+
+  border: 1px solid #d0d0d0;
+  border-left: 4px solid #2196f3;
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 2px 10px rgba(0,
+      0,
+      0,
+      0.2);
+
+  white-space: pre-wrap;
+
+  z-index: 1000;
 }
 
 #nodeActions {
@@ -124,13 +276,23 @@ canvas {
   position: relative;
 }
 
-.modal-content input {
+.modal-content input,
+.modal-content textarea {
 
   padding: 10px;
 
   border: 1px solid #ccc;
 
   border-radius: 6px;
+}
+
+.modal-content textarea {
+
+  min-height: 90px;
+
+  resize: vertical;
+
+  font-family: inherit;
 }
 
 .close-btn {
@@ -267,11 +429,20 @@ canvas {
 
   background: #f0f0f0;
 
+  border: 1px solid transparent;
+
   cursor: pointer;
 
   font-size: 12px;
 
   user-select: none;
+}
+
+.tag-chip.selected {
+
+  background: #dbeafe;
+
+  border-color: #2196f3;
 }
 
 .tag-chip:hover {

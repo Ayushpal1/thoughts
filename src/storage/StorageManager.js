@@ -3,6 +3,11 @@ export class StorageManager {
 
     static save(engine) {
         const payload = {
+            shapes:
+                engine.shapes.map(
+                    shape =>
+                        engine.serializeShape(shape)
+                ),
             nodes: engine.nodes,
             connections:
                 engine.connections
@@ -20,6 +25,7 @@ export class StorageManager {
 
         if (!raw) {
             return {
+                shapes: [],
                 nodes: [],
                 connections: []
             };

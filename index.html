@@ -2,19 +2,6 @@
 <html>
 
 <head>
-  <style>
-    #toolbar {
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      z-index: 10;
-      background: white;
-      padding: 8px 12px;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-      font-family: sans-serif;
-    }
-  </style>
   <link rel="stylesheet" href="/src/style.css">
 </head>
 
@@ -22,29 +9,50 @@
 
   <div id="toolbar">
 
-    <button id="addWordBtn">
+    <button id="addWordBtn" title="Add word" aria-label="Add word">
       +
     </button>
 
-    <button id="penToolBtn" class="tool-button active" title="Pen tool">
-      Pen
+    <button id="penToolBtn" class="tool-button active" title="Pen tool" aria-label="Pen tool">
+      &#9998;
     </button>
 
-    <button id="panToolBtn" class="tool-button" title="Pan tool">
-      Pan
+    <button id="panToolBtn" class="tool-button" title="Pan tool" aria-label="Pan tool">
+      &#9995;
     </button>
 
-    <input type="color" id="colorPicker" value="#000000" />
+    <button id="eraserToolBtn" class="tool-button" title="Eraser tool" aria-label="Eraser tool">
+      &#9003;
+    </button>
 
-    <label>
+    <button id="textToolBtn" class="tool-button" title="Text tool" aria-label="Text tool">
+      T
+    </button>
+
+    <button id="undoBtn" title="Undo" aria-label="Undo">
+      &#8630;
+    </button>
+
+    <button id="redoBtn" title="Redo" aria-label="Redo">
+      &#8631;
+    </button>
+
+    <input type="color" id="colorPicker" value="#000000" title="Color" aria-label="Color" />
+
+    <label title="Show groups" aria-label="Show groups">
       <input type="checkbox" id="showGroupsCheckbox" checked />
-      Groups
+      G
     </label>
 
-    <label>
+    <label title="Show labels" aria-label="Show labels">
       <input type="checkbox" id="showLabelsCheckbox" checked />
-      Labels
+      L
     </label>
+  </div>
+
+  <div id="searchPanel">
+    <input id="nodeSearchInput" placeholder="Search node" autocomplete="off" />
+    <div id="nodeSearchResults" class="hidden"></div>
   </div>
 
   <div id="nodeActions">
@@ -72,6 +80,8 @@
       <input id="wordInput" placeholder="Word" />
 
       <input id="tagInput" placeholder="Tags (comma separated)" />
+
+      <textarea id="descriptionInput" placeholder="Description"></textarea>
 
       <div id="availableTags"></div>
 
@@ -107,6 +117,8 @@
     </div>
 
   </div>
+
+  <div id="descriptionPanel" class="hidden"></div>
 
   <canvas id="canvas"></canvas>
 

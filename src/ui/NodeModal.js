@@ -19,6 +19,11 @@ export class NodeModal {
                 "tagInput"
             );
 
+        this.descriptionInput =
+            document.getElementById(
+                "descriptionInput"
+            );
+
         this.editingNode = null;
 
         document
@@ -40,6 +45,11 @@ export class NodeModal {
             );
 
         this.availableTags = document.getElementById("availableTags");
+
+        this.tagInput.addEventListener(
+            "input",
+            () => this.renderTagChips()
+        );
     }
 
     open(node = null) {
@@ -54,6 +64,9 @@ export class NodeModal {
         this.tagInput.value =
             node?.tags?.join(", ")
             || "";
+
+        this.descriptionInput.value =
+            node?.description || "";
 
         this.modal.classList.remove("hidden");
         this.renderTagChips();
@@ -87,15 +100,25 @@ export class NodeModal {
                         tag.length > 0
                 );
 
+        const description =
+            this.descriptionInput.value.trim();
+
         if (!word) return;
 
         if (this.editingNode) {
 
-            this.engine.updateNode(
+            const updatedNode =
+                this.engine.updateNode(
                 this.editingNode.id,
                 word,
-                tags
+                tags,
+                description
             );
+
+            if (!updatedNode) {
+                alert("A node with this word already exists.");
+                return;
+            }
 
         } else {
             const camera =
@@ -110,12 +133,19 @@ export class NodeModal {
                     y: canvas.height / 2
                 });
 
-            this.engine.addNode(
+            const addedNode =
+                this.engine.addNode(
                 word,
                 tags,
+                description,
                 centerWorld.x,
                 centerWorld.y
             );
+
+            if (!addedNode) {
+                alert("A node with this word already exists.");
+                return;
+            }
         }
 
         this.close();
@@ -126,11 +156,16 @@ export class NodeModal {
         this.availableTags.innerHTML = "";
 
         const tags = this.engine.getAllTags();
+        const selectedTags = this.getInputTags();
 
         for (const tag of tags) {
             const chip = document.createElement("div");
 
             chip.className = "tag-chip";
+            chip.classList.toggle(
+                "selected",
+                selectedTags.includes(tag)
+            );
 
             chip.textContent = tag;
 
@@ -138,28 +173,21 @@ export class NodeModal {
                 "click",
                 () => {
 
-                    const current = this.tagInput.value.trim();
+                    const existing = this.getInputTags();
+                    const tagIndex = existing.indexOf(tag);
 
-                    const existing = current ? current
-                                .split(",")
-                                .map(t => t.trim().toLowerCase()) : [];
-
-                    if (
-                        existing.includes(
-                            tag
-                        )
-                    ) {
-                        return;
+                    if (tagIndex >= 0) {
+                        existing.splice(tagIndex, 1);
+                    } else {
+                        existing.push(tag);
                     }
-
-                    existing.push(
-                        tag
-                    );
 
                     this.tagInput.value =
                         existing.join(
                             ", "
                         );
+
+                    this.renderTagChips();
                 }
             );
 
@@ -168,5 +196,21 @@ export class NodeModal {
                     chip
                 );
         }
+    }
+
+    getInputTags() {
+
+        return this.tagInput.value
+            .split(",")
+            .map(
+                tag =>
+                    tag
+                        .trim()
+                        .toLowerCase()
+            )
+            .filter(
+                tag =>
+                    tag.length > 0
+            );
     }
 }

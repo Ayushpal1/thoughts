@@ -17,9 +17,15 @@ export function attachCanvasEvents(canvas, engine) {
   }
 
   function getToolPoint(screenPoint, worldPoint) {
-    return engine.activeTool?.usesScreenSpace
+    const tool = engine.temporaryTool || engine.activeTool;
+
+    return tool?.usesScreenSpace
       ? screenPoint
       : worldPoint;
+  }
+
+  function getPointerTool() {
+    return engine.temporaryTool || engine.activeTool;
   }
 
   canvas.addEventListener("pointerdown", e => {
@@ -29,6 +35,13 @@ export function attachCanvasEvents(canvas, engine) {
     const screenPoint = getCanvasPoint(e);
 
     const worldPoint = engine.camera.screenToWorld(screenPoint);
+
+    if (e.button === 0 && (e.ctrlKey || e.metaKey) && engine.panTool) {
+      engine.temporaryTool = engine.panTool;
+      engine.interactionMode = InteractionMode.DRAWING;
+      engine.temporaryTool.onPointerDown(screenPoint);
+      return;
+    }
 
     const node = engine.findNodeAt(worldPoint);
 
@@ -43,6 +56,8 @@ export function attachCanvasEvents(canvas, engine) {
     engine.selectedNode = node;
 
     if (node) {
+      engine.selectedTextShape = null;
+      engine.recordHistory();
       engine.draggingNode = node;
       engine.dragOffsetX = worldPoint.x - node.x;
       engine.dragOffsetY = worldPoint.y - node.y;
@@ -51,7 +66,7 @@ export function attachCanvasEvents(canvas, engine) {
     }
 
     engine.interactionMode = InteractionMode.DRAWING;
-    engine.activeTool?.onPointerDown(getToolPoint(screenPoint, worldPoint));
+    getPointerTool()?.onPointerDown(getToolPoint(screenPoint, worldPoint));
   });
 
   window.addEventListener("pointermove", e => {
@@ -87,7 +102,7 @@ export function attachCanvasEvents(canvas, engine) {
       }
 
       case InteractionMode.DRAWING: {
-        engine.activeTool?.onPointerMove(getToolPoint(screenPoint, worldPoint));
+        getPointerTool()?.onPointerMove(getToolPoint(screenPoint, worldPoint));
         return;
       }
 
@@ -112,7 +127,8 @@ export function attachCanvasEvents(canvas, engine) {
     switch (previousMode) {
 
       case InteractionMode.DRAWING: {
-        engine.activeTool?.onPointerUp(getToolPoint(screenPoint, worldPoint));
+        getPointerTool()?.onPointerUp(getToolPoint(screenPoint, worldPoint));
+        engine.temporaryTool = null;
         break;
       }
 

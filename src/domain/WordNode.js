@@ -5,6 +5,7 @@ export class WordNode extends Drawable {
         id,
         text,
         tags,
+        description,
         x,
         y
     ) {
@@ -13,6 +14,7 @@ export class WordNode extends Drawable {
         this.id = id;
         this.text = text;
         this.tags = tags;
+        this.description = description;
 
         this.x = x;
         this.y = y;
@@ -39,6 +41,13 @@ export class WordNode extends Drawable {
             });
 
         ctx.save();
+
+        ctx.font = `${14 * camera.zoom}px sans-serif`;
+
+        this.rx = Math.max(
+            60,
+            (ctx.measureText(this.text).width / camera.zoom) / 2 + 16
+        );
 
         ctx.beginPath();
 
