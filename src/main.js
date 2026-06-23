@@ -25,6 +25,8 @@ const todoPanel = new TodoPanel();
 const colorPicker = document.getElementById("colorPicker");
 const showGroupsCheckbox = document.getElementById("showGroupsCheckbox");
 const showLabelsCheckbox = document.getElementById("showLabelsCheckbox");
+const penToolBtn = document.getElementById("penToolBtn");
+const panToolBtn = document.getElementById("panToolBtn");
 
 // we can either use this to abstract the functionality or directly pass the color.
 const getColor = () => colorPicker.value;
@@ -35,6 +37,21 @@ const pan = new PanTool(engine.camera)
 
 engine.setTool(pen) // switch tools anytime
 attachCanvasEvents(canvas, engine)
+
+function selectTool(tool, activeButton) {
+    engine.setTool(tool);
+
+    penToolBtn.classList.toggle("active", activeButton === penToolBtn);
+    panToolBtn.classList.toggle("active", activeButton === panToolBtn);
+}
+
+penToolBtn.addEventListener("click",
+    () => selectTool(pen, penToolBtn)
+);
+
+panToolBtn.addEventListener("click",
+    () => selectTool(pan, panToolBtn)
+);
 
 const addWordBtn =
     document.getElementById(

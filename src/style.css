@@ -41,6 +41,23 @@ canvas {
   font-size: 22px;
 }
 
+.tool-button {
+  min-width: 48px;
+  height: 40px;
+
+  border: 1px solid #d0d0d0;
+
+  background: #f7f7f7;
+
+  cursor: pointer;
+}
+
+.tool-button.active {
+  border-color: #2196f3;
+
+  background: #e3f2fd;
+}
+
 #nodeActions {
 
   position: fixed;

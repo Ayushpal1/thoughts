@@ -16,11 +16,19 @@ export function attachCanvasEvents(canvas, engine) {
     );
   }
 
+  function getToolPoint(screenPoint, worldPoint) {
+    return engine.activeTool?.usesScreenSpace
+      ? screenPoint
+      : worldPoint;
+  }
+
   canvas.addEventListener("pointerdown", e => {
 
     canvas.setPointerCapture(e.pointerId);
 
-    const worldPoint = engine.camera.screenToWorld(getCanvasPoint(e));
+    const screenPoint = getCanvasPoint(e);
+
+    const worldPoint = engine.camera.screenToWorld(screenPoint);
 
     const node = engine.findNodeAt(worldPoint);
 
@@ -43,7 +51,7 @@ export function attachCanvasEvents(canvas, engine) {
     }
 
     engine.interactionMode = InteractionMode.DRAWING;
-    engine.activeTool?.onPointerDown(worldPoint);
+    engine.activeTool?.onPointerDown(getToolPoint(screenPoint, worldPoint));
   });
 
   window.addEventListener("pointermove", e => {
@@ -79,7 +87,7 @@ export function attachCanvasEvents(canvas, engine) {
       }
 
       case InteractionMode.DRAWING: {
-        engine.activeTool?.onPointerMove(worldPoint);
+        engine.activeTool?.onPointerMove(getToolPoint(screenPoint, worldPoint));
         return;
       }
 
@@ -104,7 +112,7 @@ export function attachCanvasEvents(canvas, engine) {
     switch (previousMode) {
 
       case InteractionMode.DRAWING: {
-        engine.activeTool?.onPointerUp(worldPoint);
+        engine.activeTool?.onPointerUp(getToolPoint(screenPoint, worldPoint));
         break;
       }
 

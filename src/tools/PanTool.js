@@ -5,6 +5,7 @@ export class PanTool extends Tool {
     super()
     this.camera = camera
     this.last = null
+    this.usesScreenSpace = true
   }
 
   onPointerDown(p) {
