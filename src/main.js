@@ -318,6 +318,15 @@ const deleteBtn =
 editBtn.addEventListener("click",
     () => {
 
+        if (engine.selectedTextShape) {
+            const shape = engine.selectedTextShape;
+            const nextText = prompt("Edit text", shape.text);
+            if (nextText !== null && nextText.trim()) {
+                engine.updateTextShape(shape.id, nextText.trim());
+            }
+            return;
+        }
+
         if (
             !engine.selectedNode
         ) return;
@@ -331,6 +340,11 @@ editBtn.addEventListener("click",
 deleteBtn.addEventListener(
     "click",
     () => {
+
+        if (engine.selectedTextShape) {
+            engine.deleteTextShape(engine.selectedTextShape.id);
+            return;
+        }
 
         if (
             !engine.selectedNode
@@ -391,7 +405,7 @@ window.addEventListener(
 
 function loop() {
     nodeActions.style.display =
-        engine.selectedNode
+        engine.selectedNode || engine.selectedTextShape
             ? "flex"
             : "none";
     updateDescriptionPanel();
