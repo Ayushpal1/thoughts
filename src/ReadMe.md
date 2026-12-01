@@ -1,5 +1,12 @@
 to run npm run dev.
 
+## Physics graph view
+
+The graph now behaves like Obsidian's graph view: linked nodes pull together,
+all nodes repel, and the graph settles into a readable layout. It is active by
+default. Use the `◌` button in the toolbar to pause or resume the simulation;
+you can still drag any node to guide the layout.
+
 ## JSON export
 
 The `E` toolbar button downloads `knowledge-canvas-export.json`. The format

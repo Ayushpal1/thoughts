@@ -18,6 +18,8 @@ export class WordNode extends Drawable {
 
         this.x = x;
         this.y = y;
+        this.vx = 0;
+        this.vy = 0;
 
         this.rx = 60;
         this.ry = 25;

@@ -10,6 +10,7 @@ import {TextShape} from "../domain/TextShape.js";
 import {GroupRenderer} from "../renderers/GroupRenderer.js";
 
 import {StorageManager} from "../storage/StorageManager.js";
+import {ForceSimulation} from "./ForceSimulation.js";
 
 export class CanvasEngine {
 
@@ -50,6 +51,8 @@ export class CanvasEngine {
         this.history = [];
         this.redoStack = [];
         this.historyLimit = 10;
+
+        this.forceSimulation = new ForceSimulation(this);
 
         this.load();
     }
@@ -457,6 +460,8 @@ export class CanvasEngine {
     }
 
     render() {
+
+        this.forceSimulation.tick();
 
         const ctx = this.ctx;
 
