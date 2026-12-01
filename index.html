@@ -1,129 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+    <head>
+        <link rel="stylesheet" href="/src/style.css" />
+    </head>
 
-<head>
-  <link rel="stylesheet" href="/src/style.css">
-</head>
+    <body style="margin: 0; overflow: hidden">
+        <div id="toolbar">
+            <button id="addWordBtn" title="Add word" aria-label="Add word">
+                +
+            </button>
 
-<body style="margin:0; overflow:hidden">
+            <button
+                id="penToolBtn"
+                class="tool-button active"
+                title="Pen tool"
+                aria-label="Pen tool"
+            >
+                &#9998;
+            </button>
 
-  <div id="toolbar">
+            <button
+                id="panToolBtn"
+                class="tool-button"
+                title="Pan tool"
+                aria-label="Pan tool"
+            >
+                &#9995;
+            </button>
 
-    <button id="addWordBtn" title="Add word" aria-label="Add word">
-      +
-    </button>
+            <button
+                id="eraserToolBtn"
+                class="tool-button"
+                title="Eraser tool"
+                aria-label="Eraser tool"
+            >
+                &#9003;
+            </button>
 
-    <button id="penToolBtn" class="tool-button active" title="Pen tool" aria-label="Pen tool">
-      &#9998;
-    </button>
+            <button
+                id="textToolBtn"
+                class="tool-button"
+                title="Text tool"
+                aria-label="Text tool"
+            >
+                T
+            </button>
 
-    <button id="panToolBtn" class="tool-button" title="Pan tool" aria-label="Pan tool">
-      &#9995;
-    </button>
+            <button id="undoBtn" title="Undo" aria-label="Undo">&#8630;</button>
 
-    <button id="eraserToolBtn" class="tool-button" title="Eraser tool" aria-label="Eraser tool">
-      &#9003;
-    </button>
+            <button id="redoBtn" title="Redo" aria-label="Redo">&#8631;</button>
 
-    <button id="textToolBtn" class="tool-button" title="Text tool" aria-label="Text tool">
-      T
-    </button>
+            <input
+                type="color"
+                id="colorPicker"
+                value="#000000"
+                title="Color"
+                aria-label="Color"
+            />
 
-    <button id="undoBtn" title="Undo" aria-label="Undo">
-      &#8630;
-    </button>
+            <label title="Show groups" aria-label="Show groups">
+                <input type="checkbox" id="showGroupsCheckbox" checked />
+                G
+            </label>
 
-    <button id="redoBtn" title="Redo" aria-label="Redo">
-      &#8631;
-    </button>
+            <label title="Show labels" aria-label="Show labels">
+                <input type="checkbox" id="showLabelsCheckbox" checked />
+                L
+            </label>
 
-    <input type="color" id="colorPicker" value="#000000" title="Color" aria-label="Color" />
+            <button
+                id="exportToolBtn"
+                class="tool-button"
+                title="Export tool"
+                aria-label="Export tool"
+            >
+                E
+            </button>
+        </div>
 
-    <label title="Show groups" aria-label="Show groups">
-      <input type="checkbox" id="showGroupsCheckbox" checked />
-      G
-    </label>
+        <div id="searchPanel">
+            <input
+                id="nodeSearchInput"
+                placeholder="Search node"
+                autocomplete="off"
+            />
+            <div id="nodeSearchResults" class="hidden"></div>
+        </div>
 
-    <label title="Show labels" aria-label="Show labels">
-      <input type="checkbox" id="showLabelsCheckbox" checked />
-      L
-    </label>
-  </div>
+        <div id="nodeActions">
+            <button id="editNodeBtn">Edit</button>
 
-  <div id="searchPanel">
-    <input id="nodeSearchInput" placeholder="Search node" autocomplete="off" />
-    <div id="nodeSearchResults" class="hidden"></div>
-  </div>
+            <button id="deleteNodeBtn">Delete</button>
+        </div>
 
-  <div id="nodeActions">
+        <div id="wordModal" class="hidden">
+            <div class="modal-content">
+                <button id="closeModalBtn" class="close-btn">×</button>
 
-    <button id="editNodeBtn">
-      Edit
-    </button>
+                <h3>Word</h3>
 
-    <button id="deleteNodeBtn">
-      Delete
-    </button>
+                <input id="wordInput" placeholder="Word" />
 
-  </div>
+                <input id="tagInput" placeholder="Tags (comma separated)" />
 
-  <div id="wordModal" class="hidden">
+                <textarea
+                    id="descriptionInput"
+                    placeholder="Description"
+                ></textarea>
 
-    <div class="modal-content">
+                <div id="availableTags"></div>
 
-      <button id="closeModalBtn" class="close-btn">
-        ×
-      </button>
+                <button id="saveWordBtn">Save</button>
+            </div>
+        </div>
 
-      <h3>Word</h3>
+        <div id="todoPanel">
+            <button id="todoToggle">▼ TODO</button>
 
-      <input id="wordInput" placeholder="Word" />
+            <div id="todoBody">
+                <div id="todoList"></div>
 
-      <input id="tagInput" placeholder="Tags (comma separated)" />
+                <div id="todoInputRow">
+                    <input id="todoInput" placeholder="Add task..." />
 
-      <textarea id="descriptionInput" placeholder="Description"></textarea>
+                    <button id="todoAddBtn">+</button>
+                </div>
+            </div>
+        </div>
 
-      <div id="availableTags"></div>
+        <div id="descriptionPanel" class="hidden"></div>
 
-      <button id="saveWordBtn">
-        Save
-      </button>
+        <canvas id="canvas"></canvas>
 
-    </div>
-
-  </div>
-
-  <div id="todoPanel">
-
-    <button id="todoToggle">
-      ▼ TODO
-    </button>
-
-    <div id="todoBody">
-
-      <div id="todoList">
-      </div>
-
-      <div id="todoInputRow">
-
-        <input id="todoInput" placeholder="Add task..." />
-
-        <button id="todoAddBtn">
-          +
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div id="descriptionPanel" class="hidden"></div>
-
-  <canvas id="canvas"></canvas>
-
-  <script type="module" src="/src/main.js"></script>
-
-</body>
-
+        <script type="module" src="/src/main.js"></script>
+    </body>
 </html>

@@ -6,6 +6,7 @@ import { EraserTool } from "./tools/EraserTool.js";
 import { TextTool } from "./tools/TextTool.js";
 import { NodeModal } from "./ui/NodeModal.js";
 import { TodoPanel } from "./ui/TodoPanel.js";
+import { downloadKnowledgeExport } from "./export/KnowledgeJsonExporter.js";
 import './style.css';
 
 // console.log("main.js loaded");
@@ -36,6 +37,7 @@ const redoBtn = document.getElementById("redoBtn");
 const descriptionPanel = document.getElementById("descriptionPanel");
 const nodeSearchInput = document.getElementById("nodeSearchInput");
 const nodeSearchResults = document.getElementById("nodeSearchResults");
+const exportToolBtn = document.getElementById("exportToolBtn");
 
 // we can either use this to abstract the functionality or directly pass the color.
 const getColor = () => colorPicker.value;
@@ -216,6 +218,11 @@ const addWordBtn =
 
 addWordBtn.addEventListener("click",
     () => nodeModal.open()
+);
+
+exportToolBtn.addEventListener(
+    "click",
+    () => downloadKnowledgeExport(engine)
 );
 
 document.addEventListener(
