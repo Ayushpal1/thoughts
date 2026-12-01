@@ -6,5 +6,7 @@ export const InteractionMode = {
 
     DRAGGING_NODE: "DRAGGING_NODE",
 
+    DRAGGING_TEXT: "DRAGGING_TEXT",
+
     CONNECTING: "CONNECTING"
 };

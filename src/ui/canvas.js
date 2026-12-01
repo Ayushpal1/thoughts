@@ -65,6 +65,17 @@ export function attachCanvasEvents(canvas, engine) {
       return;
     }
 
+    const textShape = engine.findTextAt(worldPoint);
+    engine.selectedTextShape = textShape || null;
+    if (textShape && e.button === 0) {
+      engine.draggingTextShape = textShape;
+      engine.dragOffsetX = worldPoint.x - textShape.x;
+      engine.dragOffsetY = worldPoint.y - textShape.y;
+      engine.textDragRecorded = false;
+      engine.interactionMode = InteractionMode.DRAGGING_TEXT;
+      return;
+    }
+
     engine.interactionMode = InteractionMode.DRAWING;
     getPointerTool()?.onPointerDown(getToolPoint(screenPoint, worldPoint));
   });
@@ -98,6 +109,21 @@ export function attachCanvasEvents(canvas, engine) {
         engine.draggingNode.y = worldPoint.y - engine.dragOffsetY;
         engine.save();
 
+        return;
+      }
+
+      case InteractionMode.DRAGGING_TEXT: {
+        const shape = engine.draggingTextShape;
+        if (!shape) return;
+        const x = worldPoint.x - engine.dragOffsetX;
+        const y = worldPoint.y - engine.dragOffsetY;
+        if (x === shape.x && y === shape.y) return;
+        if (!engine.textDragRecorded) {
+          engine.recordHistory();
+          engine.textDragRecorded = true;
+        }
+        shape.x = x;
+        shape.y = y;
         return;
       }
 
@@ -150,6 +176,13 @@ export function attachCanvasEvents(canvas, engine) {
 
         engine.save();
 
+        break;
+      }
+
+      case InteractionMode.DRAGGING_TEXT: {
+        engine.draggingTextShape = null;
+        if (engine.textDragRecorded) engine.save();
+        engine.textDragRecorded = false;
         break;
       }
 
