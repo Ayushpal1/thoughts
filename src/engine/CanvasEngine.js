@@ -469,6 +469,8 @@ export class CanvasEngine {
 
         this.grid.draw(ctx, this.camera);
 
+        this.groupRenderer.draw(ctx, this.camera, this.getGroups(), this.showGroups, this.showGroupLabels);
+
         for (const connection of this.connections) {
             connection.draw(ctx, this.camera, this.getNodeById(connection.sourceId), this.getNodeById(connection.targetId));
         }
@@ -489,8 +491,6 @@ export class CanvasEngine {
         for (const node of this.nodes) {
             node.draw(ctx, this.camera, this.selectedNode?.id === node.id);
         }
-
-        this.groupRenderer.draw(ctx, this.camera, this.getGroups(), this.showGroups, this.showGroupLabels);
 
         if (this.connectionPreview) {
             this.connectionPreview.draw(ctx, this.camera);

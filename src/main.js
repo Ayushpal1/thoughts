@@ -38,7 +38,6 @@ const descriptionPanel = document.getElementById("descriptionPanel");
 const nodeSearchInput = document.getElementById("nodeSearchInput");
 const nodeSearchResults = document.getElementById("nodeSearchResults");
 const exportToolBtn = document.getElementById("exportToolBtn");
-const physicsToggleBtn = document.getElementById("physicsToggleBtn");
 
 // we can either use this to abstract the functionality or directly pass the color.
 const getColor = () => colorPicker.value;
@@ -224,19 +223,6 @@ addWordBtn.addEventListener("click",
 exportToolBtn.addEventListener(
     "click",
     () => downloadKnowledgeExport(engine)
-);
-
-physicsToggleBtn.addEventListener(
-    "click",
-    () => {
-        const enabled = engine.forceSimulation.toggle();
-
-        physicsToggleBtn.classList.toggle("active", enabled);
-        physicsToggleBtn.title = enabled
-            ? "Pause graph physics"
-            : "Resume graph physics";
-        physicsToggleBtn.setAttribute("aria-label", physicsToggleBtn.title);
-    }
 );
 
 document.addEventListener(

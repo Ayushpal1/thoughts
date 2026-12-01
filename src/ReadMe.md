@@ -2,10 +2,16 @@ to run npm run dev.
 
 ## Physics graph view
 
-The graph now behaves like Obsidian's graph view: linked nodes pull together,
-all nodes repel, and the graph settles into a readable layout. It is active by
-default. Use the `◌` button in the toolbar to pause or resume the simulation;
-you can still drag any node to guide the layout.
+Connected nodes push apart below `minDistance` and pull together above
+`maxDistance`. All nodes also repel when their shapes overlap, regardless of
+connections. Between those limits there is no connection spacing force. Configure the limits in
+`src/engine/ForceSimulation.js` in world units, keeping the minimum below the
+maximum. They are force boundaries, not strict constraints: momentum, larger
+graphs, and dragging can exceed them. Nodes sharing an explicit tag gently pull
+together when farther apart than `groupDistance`; `groupStrength` controls that
+pull. Untagged nodes do not attract each other as a group. Nodes with multiple
+tags can link their groups together, so competing forces may spread them out.
+Each tag is shown as one outline around its members.
 
 ## JSON export
 
